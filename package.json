@@ -1,0 +1,102 @@
+{
+  "name": "prox",
+  "displayName": "Prox",
+  "description": "Seamlessly navigate between sibling files with a beautiful visual interface. Designed for the Zen Mode developer, Prox allows you to quickly cycle through component files (like Angular's .ts, .html, .scss) without ever touching the mouse or sidebar. Stay in the flow.",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prox.quick-pick-switch",
+        "title": "Quick pick switch to sibling file",
+        "category": "Prox"
+      },
+      {
+        "command": "prox.next",
+        "title": "Next sibling file",
+        "category": "Prox"
+      },
+      {
+        "command": "prox.previous",
+        "title": "Previous sibling file",
+        "category": "Prox"
+      },
+      {
+        "command": "prox.settings",
+        "title": "Open Settings",
+        "category": "Prox"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "prox.quick-pick-switch",
+        "key": "ctrl+alt+u",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "prox.next",
+        "key": "alt+i",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "prox.previous",
+        "key": "alt+u",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Prox",
+      "properties": {
+        "prox.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**"
+          ],
+          "description": "Glob patterns to exclude from sibling file listing."
+        },
+        "prox.openNewTabAsPreview": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, new tabs will be opened as preview tabs."
+        },
+        "prox.closeCurrentTab": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, the current tab will be closed after opening the sibling file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.104.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "prettier": "3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0"
+  }
+}
