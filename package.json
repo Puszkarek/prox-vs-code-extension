@@ -2,6 +2,9 @@
   "name": "prox",
   "displayName": "Prox",
   "description": "Seamlessly navigate between sibling files with a beautiful visual interface. Designed for the Zen Mode developer, Prox allows you to quickly cycle through component files (like Angular's .ts, .html, .scss) without ever touching the mouse or sidebar. Stay in the flow.",
+  "repository": "https://github.com/Puszkarek/prox-vs-code-extension",
+  "publisher": "Puszkarek",
+  "icon": "assets/icon.png",
   "version": "1.0.0",
   "engines": {
     "vscode": "^1.104.0"
