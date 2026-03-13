@@ -6,6 +6,7 @@ export const getConfig = (): Config => {
 
   return {
     excludePatterns: config.get<string[]>("excludePatterns", []),
+    blacklist: config.get<string[]>("blacklist", []),
     openNewTabAsPreview: config.get<boolean>("openNewTabAsPreview", false),
     closeCurrentTab: config.get<boolean>("closeCurrentTab", false),
   };

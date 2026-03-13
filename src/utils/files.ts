@@ -7,6 +7,7 @@ const filterFiles = (
   parentDir: vscode.Uri,
   currentFileName: string,
   excludePatterns: string[],
+  blacklist: string[],
   includeCurrent: boolean,
 ): vscode.Uri[] => {
   return entries
@@ -28,51 +29,31 @@ const filterFiles = (
         return name === pattern || name.includes(pattern);
       });
 
-      return !isExcluded;
+      if (isExcluded) {
+        return false;
+      }
+
+      const isBlacklisted = blacklist.some((pattern) => {
+        try {
+          const regex = new RegExp(pattern);
+          return regex.test(name);
+        } catch (err) {
+          console.error(`Prox: Invalid blacklist regex "${pattern}":`, err);
+          return false;
+        }
+      });
+
+      return !isBlacklisted;
     })
     .map(([name]) => vscode.Uri.joinPath(parentDir, name));
 };
 
-const sortFiles = (
-  files: vscode.Uri[],
-  currentFileName: string,
-): vscode.Uri[] => {
-  const currentBase = path.basename(
-    currentFileName,
-    path.extname(currentFileName),
-  );
-  const extOrder = [".ts", ".html", ".scss", ".css", ".spec.ts"];
-
+const sortFiles = (files: vscode.Uri[]): vscode.Uri[] => {
   return [...files].sort((a, b) => {
-    const nameA = path.basename(a.fsPath);
-    const nameB = path.basename(b.fsPath);
-    const extA = path.extname(nameA);
-    const extB = path.extname(nameB);
-    const baseA = path.basename(nameA, extA);
-    const baseB = path.basename(nameB, extB);
-
-    if (baseA === currentBase && baseB === currentBase) {
-      const orderA = extOrder.indexOf(extA);
-      const orderB = extOrder.indexOf(extB);
-      if (orderA !== -1 && orderB !== -1) {
-        return orderA - orderB;
-      }
-      if (orderA !== -1) {
-        return -1;
-      }
-      if (orderB !== -1) {
-        return 1;
-      }
-    }
-
-    if (baseA === currentBase) {
-      return -1;
-    }
-    if (baseB === currentBase) {
-      return 1;
-    }
-
-    return nameA.localeCompare(nameB);
+    return path.basename(a.fsPath).localeCompare(path.basename(b.fsPath), undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
   });
 };
 
@@ -97,9 +78,10 @@ export const getSiblings = async (
       parentDir,
       currentFileName,
       config.excludePatterns,
+      config.blacklist,
       includeCurrentFile,
     );
-    return sortFiles(filteredUris, currentFileName);
+    return sortFiles(filteredUris);
   } catch (err) {
     console.error("Prox: Failed to read directory due to:", err);
     return [];

@@ -5,7 +5,7 @@
   "repository": "https://github.com/Puszkarek/prox-vs-code-extension",
   "publisher": "Puszkarek",
   "icon": "assets/icon.png",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.104.0"
@@ -70,6 +70,14 @@
             "**/.git/**"
           ],
           "description": "Glob patterns to exclude from sibling file listing."
+        },
+        "prox.blacklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Array of regex patterns to ignore specific files (e.g. '.spec.ts$')."
         },
         "prox.openNewTabAsPreview": {
           "type": "boolean",
